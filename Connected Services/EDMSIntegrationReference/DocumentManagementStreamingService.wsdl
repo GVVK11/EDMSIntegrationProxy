@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tns="http://xmlns.example.com/1729839340984" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:s0="http://www.rta.ae/EDMSStreamingService/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" targetNamespace="http://xmlns.example.com/1729839340984" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Dummy EDMS web service mimicking the RTA EIP DocumentManagementStreamingService.</wsdl:documentation>
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.rta.ae/EDMSStreamingService/XMLSchema">
+      <s:element name="loginRequest" type="s0:LoginRequest" />
+      <s:complexType name="LoginRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="networkType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="targetLibrary" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="username" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="loginResponse" type="s0:LoginResponse" />
+      <s:complexType name="LoginResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="getWriteStreamIdRequest" type="s0:GetWriteStreamIdRequest" />
+      <s:complexType name="GetWriteStreamIdRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentProfile" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="targetLibrary" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentApplicationType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentMetadata" type="s0:documentMetadata" />
+          <s:element minOccurs="0" maxOccurs="1" name="trusteeList" type="s0:trusteeList" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="documentMetadata">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="nameValue" type="s0:nameValue" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="nameValue">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="name" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="value" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="trusteeList">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="trusteeData" type="s0:trusteeData" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="trusteeData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="trusteeName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="trusteeType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="trusteeRights" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="getWriteStreamIdResponse" type="s0:GetWriteStreamIdResponse" />
+      <s:complexType name="GetWriteStreamIdResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="streamId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="docObjectId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="versionId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="writeStreamRequest" type="s0:WriteStreamRequest" />
+      <s:complexType name="WriteStreamRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="streamId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="streamBuffer" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="writeStreamResponse" type="s0:WriteStreamResponse" />
+      <s:complexType name="WriteStreamResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="bytesWritten" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="commitStreamRequest" type="s0:CommitStreamRequest" />
+      <s:complexType name="CommitStreamRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="streamId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentProfile" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="targetLibrary" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="commitStreamResponse" type="s0:CommitStreamResponse" />
+      <s:complexType name="CommitStreamResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="statusCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="statusMessage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="releaseObjectsRequest" type="s0:ReleaseObjectsRequest" />
+      <s:complexType name="ReleaseObjectsRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="streamId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="docObjectId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="releaseObjectsResponse" type="s0:ReleaseObjectsResponse" />
+      <s:complexType name="ReleaseObjectsResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="statusCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="statusMessage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="getReadStreamIdRequest" type="s0:GetReadStreamIdRequest" />
+      <s:complexType name="GetReadStreamIdRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="targetLibrary" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="versionId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="getReadStreamIdResponse" type="s0:GetReadStreamIdResponse" />
+      <s:complexType name="GetReadStreamIdResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="docObjectId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="streamId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="size" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="readStreamRequest" type="s0:ReadStreamRequest" />
+      <s:complexType name="ReadStreamRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="streamId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="size" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="readStreamResponse" type="s0:ReadStreamResponse" />
+      <s:complexType name="ReadStreamResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="streamBuffer" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="getTrusteesAndMetadataRequest" type="s0:GetTrusteesAndMetadataRequest" />
+      <s:complexType name="GetTrusteesAndMetadataRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="token" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentProfile" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="targetLibrary" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentId" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="getTrusteesAndMetadataResponse" type="s0:GetTrusteesAndMetadataResponse" />
+      <s:complexType name="GetTrusteesAndMetadataResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="trusteeList" type="s0:trusteeList" />
+          <s:element minOccurs="0" maxOccurs="1" name="documentMetadata" type="s0:documentMetadata" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="LoginSoapIn">
+    <wsdl:part name="request" element="s0:loginRequest" />
+  </wsdl:message>
+  <wsdl:message name="LoginSoapOut">
+    <wsdl:part name="LoginResult" element="s0:loginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetWriteStreamIdSoapIn">
+    <wsdl:part name="request" element="s0:getWriteStreamIdRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetWriteStreamIdSoapOut">
+    <wsdl:part name="GetWriteStreamIdResult" element="s0:getWriteStreamIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="WriteStreamSoapIn">
+    <wsdl:part name="request" element="s0:writeStreamRequest" />
+  </wsdl:message>
+  <wsdl:message name="WriteStreamSoapOut">
+    <wsdl:part name="WriteStreamResult" element="s0:writeStreamResponse" />
+  </wsdl:message>
+  <wsdl:message name="CommitStreamSoapIn">
+    <wsdl:part name="request" element="s0:commitStreamRequest" />
+  </wsdl:message>
+  <wsdl:message name="CommitStreamSoapOut">
+    <wsdl:part name="CommitStreamResult" element="s0:commitStreamResponse" />
+  </wsdl:message>
+  <wsdl:message name="ReleaseObjectsSoapIn">
+    <wsdl:part name="request" element="s0:releaseObjectsRequest" />
+  </wsdl:message>
+  <wsdl:message name="ReleaseObjectsSoapOut">
+    <wsdl:part name="ReleaseObjectsResult" element="s0:releaseObjectsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetReadStreamIdSoapIn">
+    <wsdl:part name="request" element="s0:getReadStreamIdRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetReadStreamIdSoapOut">
+    <wsdl:part name="GetReadStreamIdResult" element="s0:getReadStreamIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ReadStreamSoapIn">
+    <wsdl:part name="request" element="s0:readStreamRequest" />
+  </wsdl:message>
+  <wsdl:message name="ReadStreamSoapOut">
+    <wsdl:part name="ReadStreamResult" element="s0:readStreamResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetTrusteesAndMetadataSoapIn">
+    <wsdl:part name="request" element="s0:getTrusteesAndMetadataRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetTrusteesAndMetadataSoapOut">
+    <wsdl:part name="GetTrusteesAndMetadataResult" element="s0:getTrusteesAndMetadataResponse" />
+  </wsdl:message>
+  <wsdl:portType name="DocumentManagementStreamingServiceSoap">
+    <wsdl:operation name="Login">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Dummy authentication - accepts any non-empty username/password and returns a fresh token.</wsdl:documentation>
+      <wsdl:input message="tns:LoginSoapIn" />
+      <wsdl:output message="tns:LoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWriteStreamId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Allocates a new streamId for an upload session and returns identifying ids.</wsdl:documentation>
+      <wsdl:input message="tns:GetWriteStreamIdSoapIn" />
+      <wsdl:output message="tns:GetWriteStreamIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="WriteStream">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Appends a base64-encoded chunk of document content to an existing write stream.</wsdl:documentation>
+      <wsdl:input message="tns:WriteStreamSoapIn" />
+      <wsdl:output message="tns:WriteStreamSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CommitStream">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Finalises an upload session, persists the document and unlocks it.</wsdl:documentation>
+      <wsdl:input message="tns:CommitStreamSoapIn" />
+      <wsdl:output message="tns:CommitStreamSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReleaseObjects">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Releases the streamId and any associated docObjectId resources held server-side.</wsdl:documentation>
+      <wsdl:input message="tns:ReleaseObjectsSoapIn" />
+      <wsdl:output message="tns:ReleaseObjectsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetReadStreamId">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Allocates a new streamId for downloading the requested document.</wsdl:documentation>
+      <wsdl:input message="tns:GetReadStreamIdSoapIn" />
+      <wsdl:output message="tns:GetReadStreamIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReadStream">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the next chunk of bytes for a previously opened read stream.</wsdl:documentation>
+      <wsdl:input message="tns:ReadStreamSoapIn" />
+      <wsdl:output message="tns:ReadStreamSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetTrusteesAndMetadata">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Returns the trustee list and metadata stored against a previously committed document.</wsdl:documentation>
+      <wsdl:input message="tns:GetTrusteesAndMetadataSoapIn" />
+      <wsdl:output message="tns:GetTrusteesAndMetadataSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="DocumentManagementStreamingServiceHttpGet" />
+  <wsdl:portType name="DocumentManagementStreamingServiceHttpPost" />
+  <wsdl:binding name="DocumentManagementStreamingServiceSoap" type="tns:DocumentManagementStreamingServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWriteStreamId">
+      <soap:operation soapAction="GetWriteStreamId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WriteStream">
+      <soap:operation soapAction="WriteStream" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CommitStream">
+      <soap:operation soapAction="CommitStream" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReleaseObjects">
+      <soap:operation soapAction="ReleaseObjects" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReadStreamId">
+      <soap:operation soapAction="GetReadStreamId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReadStream">
+      <soap:operation soapAction="ReadStream" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTrusteesAndMetadata">
+      <soap:operation soapAction="GetTrusteesAndMetadata" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DocumentManagementStreamingServiceSoap12" type="tns:DocumentManagementStreamingServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Login">
+      <soap12:operation soapAction="Login" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWriteStreamId">
+      <soap12:operation soapAction="GetWriteStreamId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="WriteStream">
+      <soap12:operation soapAction="WriteStream" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CommitStream">
+      <soap12:operation soapAction="CommitStream" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReleaseObjects">
+      <soap12:operation soapAction="ReleaseObjects" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReadStreamId">
+      <soap12:operation soapAction="GetReadStreamId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReadStream">
+      <soap12:operation soapAction="ReadStream" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetTrusteesAndMetadata">
+      <soap12:operation soapAction="GetTrusteesAndMetadata" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DocumentManagementStreamingServiceHttpGet" type="tns:DocumentManagementStreamingServiceHttpGet">
+    <http:binding verb="GET" />
+  </wsdl:binding>
+  <wsdl:binding name="DocumentManagementStreamingServiceHttpPost" type="tns:DocumentManagementStreamingServiceHttpPost">
+    <http:binding verb="POST" />
+  </wsdl:binding>
+  <wsdl:service name="DocumentManagementStreamingService">
+    <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Dummy EDMS web service mimicking the RTA EIP DocumentManagementStreamingService.</wsdl:documentation>
+    <wsdl:port name="DocumentManagementStreamingServiceSoap" binding="tns:DocumentManagementStreamingServiceSoap">
+      <soap:address location="http://localhost/EDMSIntegrationDummy/DocumentManagementStreamingService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DocumentManagementStreamingServiceSoap12" binding="tns:DocumentManagementStreamingServiceSoap12">
+      <soap12:address location="http://localhost/EDMSIntegrationDummy/DocumentManagementStreamingService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DocumentManagementStreamingServiceHttpGet" binding="tns:DocumentManagementStreamingServiceHttpGet">
+      <http:address location="http://localhost/EDMSIntegrationDummy/DocumentManagementStreamingService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DocumentManagementStreamingServiceHttpPost" binding="tns:DocumentManagementStreamingServiceHttpPost">
+      <http:address location="http://localhost/EDMSIntegrationDummy/DocumentManagementStreamingService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
